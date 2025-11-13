@@ -41,22 +41,22 @@ export default function LoginPage() {
   }
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-bg-secondary via-background to-bg-secondary px-4 py-8">
+    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-[#f0ebe5] via-[#fafbf8] to-[#f0ebe5] px-4 py-8">
       <div className="w-full max-w-md">
         {/* Header */}
-        <div className="text-center mb-2xl animate-fade-in">
-          <h1 className="text-4xl font-bold text-primary mb-lg">Church Connect</h1>
-          <p className="text-text-secondary text-base">Welcome back</p>
+        <div className="text-center mb-8 animate-fade-in">
+          <h1 className="text-4xl font-bold text-[#a67c52] mb-4">Church Connect</h1>
+          <p className="text-gray-600 text-base">Welcome back</p>
         </div>
 
-        <Card className="animate-slide-up">
+        <Card className="animate-slide-up shadow-lg border-gray-200">
           <CardHeader>
-            <CardTitle className="text-2xl text-text">Log in to your account</CardTitle>
-            <CardDescription>Enter your credentials below</CardDescription>
+            <CardTitle className="text-2xl text-gray-900">Log in to your account</CardTitle>
+            <CardDescription className="text-gray-600">Enter your credentials below</CardDescription>
           </CardHeader>
           <CardContent>
             {error && (
-              <div className="mb-lg p-md bg-red-50 border border-error rounded-lg text-error text-sm animate-slide-up">
+              <div className="mb-6 p-4 bg-red-50 border border-red-300 rounded-lg text-red-700 text-sm animate-slide-up">
                 {error}
               </div>
             )}
@@ -99,7 +99,7 @@ export default function LoginPage() {
                 />
               </div>
 
-              <Button type="submit" className="w-full justify-center gap-md" disabled={loading} size="lg">
+              <Button type="submit" className="w-full justify-center gap-3 bg-[#a67c52] hover:bg-[#8b6941] shadow-md" disabled={loading} size="lg">
                 {loading ? 'Logging in...' : (
                   <>
                     Log In
@@ -110,18 +110,18 @@ export default function LoginPage() {
             </form>
 
             {/* Divider */}
-            <div className="relative my-2xl">
+            <div className="relative my-8">
               <div className="absolute inset-0 flex items-center">
-                <div className="w-full border-t border-border-light"></div>
+                <div className="w-full border-t border-gray-200"></div>
               </div>
               <div className="relative flex justify-center text-sm">
-                <span className="px-md bg-white text-text-secondary">Don't have an account?</span>
+                <span className="px-4 bg-white text-gray-600">Don't have an account?</span>
               </div>
             </div>
 
             {/* Signup Link */}
             <Link href="/auth/signup">
-              <Button variant="ghost" className="w-full">
+              <Button variant="ghost" className="w-full text-[#a67c52] hover:bg-[#a67c52]/10">
                 Create an account
               </Button>
             </Link>
