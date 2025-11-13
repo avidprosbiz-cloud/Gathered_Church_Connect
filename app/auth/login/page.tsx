@@ -64,7 +64,7 @@ export default function LoginPage() {
             <form onSubmit={handleSubmit} className="space-y-8">
               {/* Email */}
               <div className="space-y-3">
-                <label htmlFor="email" className="block text-sm font-medium text-gray-900">
+                <label htmlFor="email" className="block text-base font-semibold text-gray-900">
                   Email Address
                 </label>
                 <input
@@ -73,7 +73,7 @@ export default function LoginPage() {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   required
-                  className="w-full px-4 py-4 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#a67c52] focus:border-transparent transition-all duration-200 text-gray-900 placeholder-gray-500 text-base"
+                  className="w-full px-5 py-5 border-2 border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#a67c52] focus:border-transparent transition-all duration-200 text-gray-900 placeholder-gray-400 text-lg"
                   placeholder="you@example.com"
                 />
               </div>
@@ -81,7 +81,7 @@ export default function LoginPage() {
               {/* Password */}
               <div className="space-y-3">
                 <div className="flex justify-between items-center">
-                  <label htmlFor="password" className="block text-sm font-medium text-gray-900">
+                  <label htmlFor="password" className="block text-base font-semibold text-gray-900">
                     Password
                   </label>
                   <Link href="/auth/forgot-password" className="text-sm text-[#a67c52] hover:underline font-medium">
@@ -94,7 +94,8 @@ export default function LoginPage() {
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   required
-                  className="w-full px-4 py-4 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#a67c52] focus:border-transparent transition-all duration-200 text-gray-900 placeholder-gray-500 text-base"
+                  minLength={6}
+                  className="w-full px-5 py-5 border-2 border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#a67c52] focus:border-transparent transition-all duration-200 text-gray-900 placeholder-gray-400 text-lg"
                   placeholder="••••••••"
                 />
               </div>

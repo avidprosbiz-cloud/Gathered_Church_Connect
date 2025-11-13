@@ -64,7 +64,7 @@ export default function SignUpPage() {
             <form onSubmit={handleSubmit} className="space-y-8">
               {/* Full Name */}
               <div className="space-y-3">
-                <label htmlFor="fullName" className="block text-sm font-medium text-gray-900">
+                <label htmlFor="fullName" className="block text-base font-semibold text-gray-900">
                   Full Name
                 </label>
                 <input
@@ -73,14 +73,14 @@ export default function SignUpPage() {
                   value={fullName}
                   onChange={(e) => setFullName(e.target.value)}
                   required
-                  className="w-full px-4 py-4 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#a67c52] focus:border-transparent transition-all duration-200 text-gray-900 placeholder-gray-500 text-base"
+                  className="w-full px-5 py-5 border-2 border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#a67c52] focus:border-transparent transition-all duration-200 text-gray-900 placeholder-gray-400 text-lg"
                   placeholder="John Doe"
                 />
               </div>
 
               {/* Email */}
               <div className="space-y-3">
-                <label htmlFor="email" className="block text-sm font-medium text-gray-900">
+                <label htmlFor="email" className="block text-base font-semibold text-gray-900">
                   Email Address
                 </label>
                 <input
@@ -89,14 +89,14 @@ export default function SignUpPage() {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   required
-                  className="w-full px-4 py-4 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#a67c52] focus:border-transparent transition-all duration-200 text-gray-900 placeholder-gray-500 text-base"
+                  className="w-full px-5 py-5 border-2 border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#a67c52] focus:border-transparent transition-all duration-200 text-gray-900 placeholder-gray-400 text-lg"
                   placeholder="you@example.com"
                 />
               </div>
 
               {/* Password */}
               <div className="space-y-3">
-                <label htmlFor="password" className="block text-sm font-medium text-gray-900">
+                <label htmlFor="password" className="block text-base font-semibold text-gray-900">
                   Password
                 </label>
                 <input
@@ -105,9 +105,11 @@ export default function SignUpPage() {
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   required
-                  className="w-full px-4 py-4 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#a67c52] focus:border-transparent transition-all duration-200 text-gray-900 placeholder-gray-500 text-base"
+                  minLength={6}
+                  className="w-full px-5 py-5 border-2 border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#a67c52] focus:border-transparent transition-all duration-200 text-gray-900 placeholder-gray-400 text-lg"
                   placeholder="••••••••"
                 />
+                <p className="text-sm text-gray-600 mt-2">Password must be at least 6 characters</p>
               </div>
 
               <Button type="submit" className="w-full justify-center gap-3 bg-[#a67c52] hover:bg-[#8b6941] shadow-md" disabled={loading} size="lg">
