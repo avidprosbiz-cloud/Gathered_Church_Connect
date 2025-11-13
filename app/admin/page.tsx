@@ -174,10 +174,10 @@ export default function AdminDashboard() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-background p-4 md:p-8 flex items-center justify-center">
+      <div className="min-h-screen bg-gradient-to-br from-bg-secondary via-background to-bg-secondary p-4 md:p-8 flex items-center justify-center">
         <div className="text-center">
-          <div className="w-12 h-12 border-4 border-primary border-t-transparent rounded-full animate-spin mx-auto mb-lg"></div>
-          <p className="text-text-secondary">Loading dashboard...</p>
+          <div className="w-12 h-12 border-4 border-[#a67c52] border-t-transparent rounded-full animate-spin mx-auto mb-4"></div>
+          <p className="text-gray-600">Loading dashboard...</p>
         </div>
       </div>
     )
@@ -185,10 +185,10 @@ export default function AdminDashboard() {
 
   if (!authorized) {
     return (
-      <div className="min-h-screen bg-background p-4 md:p-8 flex items-center justify-center">
-        <Card className="max-w-md text-center">
-          <CardContent className="pt-xl">
-            <p className="text-text-secondary mb-lg">
+      <div className="min-h-screen bg-gradient-to-br from-bg-secondary via-background to-bg-secondary p-4 md:p-8 flex items-center justify-center">
+        <Card className="max-w-md text-center border-gray-200">
+          <CardContent className="pt-6">
+            <p className="text-gray-600 mb-6">
               You do not have permission to access the admin dashboard.
             </p>
             <Link href="/dashboard">
@@ -203,13 +203,13 @@ export default function AdminDashboard() {
   }
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-screen bg-gradient-to-br from-bg-secondary via-background to-bg-secondary">
       {/* Header */}
-      <div className="bg-white border-b border-border sticky top-0 z-50">
-        <div className="max-w-7xl mx-auto px-4 md:px-8 py-lg flex items-center justify-between">
-          <div>
-            <h1 className="text-2xl font-bold text-text">Admin Dashboard</h1>
-            <p className="text-sm text-text-secondary mt-sm">
+      <div className="bg-white border-b border-gray-200 sticky top-0 z-50 shadow-sm">
+        <div className="max-w-7xl mx-auto px-4 md:px-8 py-4 flex items-center justify-between">
+          <div className="animate-fade-in">
+            <h1 className="text-2xl font-bold text-[#a67c52]">Admin Dashboard</h1>
+            <p className="text-sm text-gray-600 mt-1">
               Welcome back, {user?.full_name}
             </p>
           </div>
@@ -234,26 +234,26 @@ export default function AdminDashboard() {
       </div>
 
       {/* Main Content */}
-      <div className="max-w-7xl mx-auto px-4 md:px-8 py-2xl">
+      <div className="max-w-7xl mx-auto px-4 md:px-8 py-8">
         {/* Stats Grid */}
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-2xl mb-3xl">
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8 animate-slide-up">
           {/* Total Users */}
-          <Card className="hover:shadow-lg transition-shadow">
-            <CardContent className="pt-xl">
+          <Card className="hover:shadow-lg transition-all duration-200 hover:-translate-y-1">
+            <CardContent className="pt-6">
               <div className="flex items-start justify-between">
                 <div>
-                  <p className="text-sm text-text-secondary font-medium">
+                  <p className="text-sm text-gray-600 font-medium">
                     Total Users
                   </p>
-                  <p className="text-4xl font-bold text-text mt-md">
+                  <p className="text-4xl font-bold text-gray-900 mt-2">
                     {stats?.totalUsers || 0}
                   </p>
                 </div>
-                <div className="p-md bg-primary/10 rounded-lg">
-                  <Users className="w-6 h-6 text-primary" />
+                <div className="p-3 bg-[#a67c52]/10 rounded-lg">
+                  <Users className="w-6 h-6 text-[#a67c52]" />
                 </div>
               </div>
-              <div className="flex items-center gap-md mt-lg text-xs text-success">
+              <div className="flex items-center gap-2 mt-4 text-xs text-green-600">
                 <ArrowUpRight className="w-4 h-4" />
                 <span>Active community members</span>
               </div>
@@ -261,22 +261,22 @@ export default function AdminDashboard() {
           </Card>
 
           {/* Total Events */}
-          <Card className="hover:shadow-lg transition-shadow">
-            <CardContent className="pt-xl">
+          <Card className="hover:shadow-lg transition-all duration-200 hover:-translate-y-1">
+            <CardContent className="pt-6">
               <div className="flex items-start justify-between">
                 <div>
-                  <p className="text-sm text-text-secondary font-medium">
+                  <p className="text-sm text-gray-600 font-medium">
                     Events
                   </p>
-                  <p className="text-4xl font-bold text-text mt-md">
+                  <p className="text-4xl font-bold text-gray-900 mt-2">
                     {stats?.totalEvents || 0}
                   </p>
                 </div>
-                <div className="p-md bg-secondary/10 rounded-lg">
-                  <Calendar className="w-6 h-6 text-secondary" />
+                <div className="p-3 bg-[#2d5a6a]/10 rounded-lg">
+                  <Calendar className="w-6 h-6 text-[#2d5a6a]" />
                 </div>
               </div>
-              <div className="flex items-center gap-md mt-lg text-xs text-success">
+              <div className="flex items-center gap-2 mt-4 text-xs text-green-600">
                 <ArrowUpRight className="w-4 h-4" />
                 <span>{stats?.eventRSVPs || 0} total RSVPs</span>
               </div>
@@ -284,22 +284,22 @@ export default function AdminDashboard() {
           </Card>
 
           {/* Total Announcements */}
-          <Card className="hover:shadow-lg transition-shadow">
-            <CardContent className="pt-xl">
+          <Card className="hover:shadow-lg transition-all duration-200 hover:-translate-y-1">
+            <CardContent className="pt-6">
               <div className="flex items-start justify-between">
                 <div>
-                  <p className="text-sm text-text-secondary font-medium">
+                  <p className="text-sm text-gray-600 font-medium">
                     Announcements
                   </p>
-                  <p className="text-4xl font-bold text-text mt-md">
+                  <p className="text-4xl font-bold text-gray-900 mt-2">
                     {stats?.totalAnnouncements || 0}
                   </p>
                 </div>
-                <div className="p-md bg-accent/10 rounded-lg">
-                  <Bell className="w-6 h-6 text-accent" />
+                <div className="p-3 bg-[#d4a574]/10 rounded-lg">
+                  <Bell className="w-6 h-6 text-[#d4a574]" />
                 </div>
               </div>
-              <div className="flex items-center gap-md mt-lg text-xs text-text-secondary">
+              <div className="flex items-center gap-2 mt-4 text-xs text-gray-600">
                 <Activity className="w-4 h-4" />
                 <span>Recent updates</span>
               </div>
@@ -307,22 +307,22 @@ export default function AdminDashboard() {
           </Card>
 
           {/* Life Groups */}
-          <Card className="hover:shadow-lg transition-shadow">
-            <CardContent className="pt-xl">
+          <Card className="hover:shadow-lg transition-all duration-200 hover:-translate-y-1">
+            <CardContent className="pt-6">
               <div className="flex items-start justify-between">
                 <div>
-                  <p className="text-sm text-text-secondary font-medium">
+                  <p className="text-sm text-gray-600 font-medium">
                     Life Groups
                   </p>
-                  <p className="text-4xl font-bold text-text mt-md">
+                  <p className="text-4xl font-bold text-gray-900 mt-2">
                     {stats?.activeLifeGroups || 0}
                   </p>
                 </div>
-                <div className="p-md bg-primary/10 rounded-lg">
-                  <Users className="w-6 h-6 text-primary" />
+                <div className="p-3 bg-[#a67c52]/10 rounded-lg">
+                  <Users className="w-6 h-6 text-[#a67c52]" />
                 </div>
               </div>
-              <div className="flex items-center gap-md mt-lg text-xs text-text-secondary">
+              <div className="flex items-center gap-2 mt-4 text-xs text-gray-600">
                 <Activity className="w-4 h-4" />
                 <span>Active groups</span>
               </div>

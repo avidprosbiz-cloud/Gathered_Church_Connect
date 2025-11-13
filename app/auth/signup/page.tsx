@@ -6,7 +6,7 @@ import Link from 'next/link'
 import { signUp } from '@/lib/auth'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
-import { ChevronRight, Mail, Lock, User } from 'lucide-react'
+import { ChevronRight } from 'lucide-react'
 
 export default function SignUpPage() {
   const router = useRouter()
@@ -61,62 +61,53 @@ export default function SignUpPage() {
               </div>
             )}
 
-            <form onSubmit={handleSubmit} className="space-y-lg">
+            <form onSubmit={handleSubmit} className="space-y-8">
               {/* Full Name */}
-              <div className="space-y-md">
-                <label htmlFor="fullName" className="block text-sm font-medium text-text">
+              <div className="space-y-3">
+                <label htmlFor="fullName" className="block text-sm font-medium text-gray-900">
                   Full Name
                 </label>
-                <div className="relative">
-                  <User className="absolute left-lg top-1/2 -translate-y-1/2 w-5 h-5 text-text-secondary pointer-events-none" />
-                  <input
-                    id="fullName"
-                    type="text"
-                    value={fullName}
-                    onChange={(e) => setFullName(e.target.value)}
-                    required
-                    className="w-full pl-12 pr-lg py-md border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all duration-200 text-text placeholder-text-secondary"
-                    placeholder="John Doe"
-                  />
-                </div>
+                <input
+                  id="fullName"
+                  type="text"
+                  value={fullName}
+                  onChange={(e) => setFullName(e.target.value)}
+                  required
+                  className="w-full px-4 py-4 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#a67c52] focus:border-transparent transition-all duration-200 text-gray-900 placeholder-gray-500 text-base"
+                  placeholder="John Doe"
+                />
               </div>
 
               {/* Email */}
-              <div className="space-y-md">
-                <label htmlFor="email" className="block text-sm font-medium text-text">
+              <div className="space-y-3">
+                <label htmlFor="email" className="block text-sm font-medium text-gray-900">
                   Email Address
                 </label>
-                <div className="relative">
-                  <Mail className="absolute left-lg top-1/2 -translate-y-1/2 w-5 h-5 text-text-secondary pointer-events-none" />
-                  <input
-                    id="email"
-                    type="email"
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                    required
-                    className="w-full pl-12 pr-lg py-md border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all duration-200 text-text placeholder-text-secondary"
-                    placeholder="you@example.com"
-                  />
-                </div>
+                <input
+                  id="email"
+                  type="email"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  required
+                  className="w-full px-4 py-4 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#a67c52] focus:border-transparent transition-all duration-200 text-gray-900 placeholder-gray-500 text-base"
+                  placeholder="you@example.com"
+                />
               </div>
 
               {/* Password */}
-              <div className="space-y-md">
-                <label htmlFor="password" className="block text-sm font-medium text-text">
+              <div className="space-y-3">
+                <label htmlFor="password" className="block text-sm font-medium text-gray-900">
                   Password
                 </label>
-                <div className="relative">
-                  <Lock className="absolute left-lg top-1/2 -translate-y-1/2 w-5 h-5 text-text-secondary pointer-events-none" />
-                  <input
-                    id="password"
-                    type="password"
-                    value={password}
-                    onChange={(e) => setPassword(e.target.value)}
-                    required
-                    className="w-full pl-12 pr-lg py-md border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all duration-200 text-text placeholder-text-secondary"
-                    placeholder="••••••••"
-                  />
-                </div>
+                <input
+                  id="password"
+                  type="password"
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  required
+                  className="w-full px-4 py-4 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#a67c52] focus:border-transparent transition-all duration-200 text-gray-900 placeholder-gray-500 text-base"
+                  placeholder="••••••••"
+                />
               </div>
 
               <Button type="submit" className="w-full justify-center gap-md" disabled={loading} size="lg">
